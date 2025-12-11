@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div id="registro-container">
+    <form class="form-register" action="/registro" method="POST">
+        <h2>Faça seu cadastro no Blog</h2>
+
+        {% with msg = get_flashed_messages()|first %}
+            {% if msg %}
+            <p class="mensagem">{{ msg }}</p>
+            {% endif %}
+        {% endwith %}
+
+        <input type="text" name="nome" placeholder="Nome" autocomplete="off" required>
+        <input type="text" name="user" placeholder="Usuário" autocomplete="off" required>
+        <input type="password" name="senha" placeholder="Senha" required>
+
+        <p>Já tem cadastro?
+            <a href="/login">Faça o seu login</a>
+        </p>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+</div>
+
+{% endblock %}
